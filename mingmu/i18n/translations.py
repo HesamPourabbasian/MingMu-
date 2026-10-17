@@ -150,6 +150,14 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "net_errors": "Network Errors",
         "net_drops": "Dropped Packets",
         "net_connections": "Active Connections",
+        "sec_net_history": "PROFESSIONAL NETWORK USAGE HISTORY",
+        "net_history_30d": "Tracked Usage · Last 30 Days",
+        "net_history_30d_down": "Downloaded · Last 30 Days",
+        "net_history_30d_up": "Uploaded · Last 30 Days",
+        "net_history_week": "Week {week} ({start}–{end})",
+        "net_history_daily_heading": "Daily Usage · Last 30 Days",
+        "net_history_daily_hint": "Download + upload",
+        "net_history_untracked": "No sample data",
 
         # System Info
         "sec_system_info": "SYSTEM INFO",

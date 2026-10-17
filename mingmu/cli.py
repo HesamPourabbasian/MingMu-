@@ -38,7 +38,11 @@ from mingmu.core.cpu import build_cpu_section
 from mingmu.core.disk import build_advanced_disk_section, build_disk_section
 from mingmu.core.gpu import build_advanced_gpu_section, build_gpu_section
 from mingmu.core.memory import build_memory_section
-from mingmu.core.network import build_advanced_network_section, build_network_section
+from mingmu.core.network import (
+    build_advanced_network_section,
+    build_network_section,
+    build_professional_network_section,
+)
 from mingmu.core.system_info import build_system_info_section
 from mingmu.display.colors import disable_colors
 from mingmu.display.help_view import render_help_view
@@ -267,10 +271,13 @@ def disk_cmd(ctx: click.Context, advanced: bool) -> None:
 
 @main.command(name="net", short_help="Show network throughput & interfaces.")
 @click.option("-a", "--advanced", is_flag=True, help="Display per-interface IPs, speeds, & error stats.")
+@click.option("-p", "--professional", "professional", is_flag=True, help="Show tracked usage for the last 30 days, four weeks, and each day.")
 @click.pass_context
-def net_cmd(ctx: click.Context, advanced: bool) -> None:
-    """Display network traffic & adapter metrics."""
-    if advanced:
+def net_cmd(ctx: click.Context, advanced: bool, professional: bool) -> None:
+    """Display network traffic, adapter metrics, or historical usage."""
+    if professional:
+        sections = [build_professional_network_section()]
+    elif advanced:
         sections = [build_advanced_network_section()]
     else:
         sections = [build_network_section()]

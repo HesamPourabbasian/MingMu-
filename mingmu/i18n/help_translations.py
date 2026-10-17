@@ -63,7 +63,7 @@ HELP_DATA: dict[str, dict[str, Any]] = {
             ("mingmu ram [-a]", "Display memory summary [or advanced breakdown & swap]."),
             ("mingmu gpu [-a]", "Display GPU summary [or advanced graphics diagnostics]."),
             ("mingmu disk [-a]", "Display storage summary [or advanced per-partition view]."),
-            ("mingmu net [-a]", "Display network I/O [or advanced interface details]."),
+            ("mingmu net [-a] [-p]", "Display network I/O, advanced interface details, or tracked 30-day usage history."),
             ("mingmu report [-o]", "Export full system diagnostics to standalone HTML report."),
             ("mingmu watch", "Launch live auto-refresh dashboard (Ctrl+C to stop)."),
             ("mingmu --lang <code>", "Set interface language (en, es, ja, ru, fr, de, zh, tr)."),

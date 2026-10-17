@@ -70,6 +70,7 @@ All metrics are evaluated against deterministic threshold rules and formatted in
   - Total cumulative bandwidth consumption (bytes sent and received) and packet volume metrics.
   - Active network adapter enumeration with assigned IPv4 addressing, link speeds (Mbps), and MTU.
   - Detection of transmission errors and dropped packet rates.
+  - Professional usage history with tracked totals for the last 30 days, four rolling weeks, and each day. Local counter snapshots are recorded from network views, overviews, and reports.
 
 - **Host System Runtime Telemetry**:
   - System uptime formatted in human-readable days, hours, and minutes.
@@ -221,6 +222,7 @@ mingmu disk -a            # Advanced per-partition gauges & I/O ops
 # Inspect network throughput and adapter states
 mingmu net
 mingmu net -a             # Advanced interface IPs, MTU, errors & drops
+mingmu net -p             # Last 30 days, four weeks, and daily usage
 
 # Generate a standalone HTML diagnostic report
 mingmu report
